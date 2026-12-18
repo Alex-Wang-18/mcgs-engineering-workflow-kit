@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/Alex-Wang-18/mcgs-engineering-workflow-kit",
+  "download": "https://raw.githubusercontent.com/Alex-Wang-18/mcgs-engineering-workflow-kit/refs/heads/main/MCGS-Engineering-Workflow.7z",
+  "guide": "https://raw.githubusercontent.com/Alex-Wang-18/mcgs-engineering-workflow-kit/refs/heads/main/MCGS_Deployment.json",
+  "checksums": "https://raw.githubusercontent.com/Alex-Wang-18/mcgs-engineering-workflow-kit/refs/heads/main/checksums.json",
+  "prompt": "请在 Windows 下载上述文件，核验 SHA256，按部署清单恢复并安装 mcgs-engineering。使用独立 Python 环境安装测试依赖，进入恢复目录逐项执行 tests，报告通过、失败和未测试项。遇到已有安装先备份，禁止覆盖工程、连接设备或自动安装厂商软件。"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "mcgs-engineering",
+  "source": "https://github.com/SuperWater925/mcgs-engineering-skill",
+  "license": "MIT, see LICENSE",
+  "snapshot": "536f1a0a8f1a917e02385268597ddd705f0cfebc32f87e34b543dd91321fa002",
+  "count": 700,
+  "bundle": "MCGS_Workflow.bundle.json",
+  "sha256": "07ba4536ee0b49ba1433326b769c3c68bbe486cc2c90bbe78722397054173aa4",
+  "requires": [
+    "Windows",
+    "7-Zip",
+    "PowerShell 7",
+    "Python >=3.11",
+    "matching ACE 16/12 for offline databases",
+    "McgsStu or McgsPro and matching upstream engine for online editing"
+  ],
+  "restore_powershell7": "$ErrorActionPreference='Stop'\n$p=(Resolve-Path MCGS_Workflow.bundle.json).Path\n$j=Get-Content -Raw -Encoding utf8 $p | ConvertFrom-Json\n$x=$j.deployment.powershell_source\nif ([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($x))) -ine $j.deployment.sha256){throw 'script checksum'}\n& ([scriptblock]::Create($x)) -BundlePath $p -Destination (Join-Path $PWD 'mcgs-engineering')",
+  "install": "先验证外部 checksums.json 和压缩包，再在短路径新目录（例如 C:/MG）解压，最终路径须短于260字符，核验 bundle SHA256，审阅恢复脚本，运行 restore_powershell7。将整个 mcgs-engineering 目录安装到客户端技能目录，已有版本先备份。无技能机制时读取 SKILL.md 和 references，调用 run.ps1。无需独立 MCP 服务。",
+  "tests": [
+    "python -m pip install -r scripts/requirements-tests.txt",
+    "python -B scripts/audit_public_content.py",
+    "python -B -m unittest discover -s scripts -p test_offline*.py",
+    "pwsh -NoProfile -File ./run.ps1 turnkey inventory"
+  ],
+  "troubleshooting": "先检查 PATH、Python 位数、ACE、依赖和 references/environment-and-tools.md。在线引擎另配，见 references/turnkey-start-zh.md。无底稿时先请用户新建保存。只改副本，禁止自动下发设备。",
+  "rollback": "关闭相关任务，移除本次新增目录并还原备份。"
+}
